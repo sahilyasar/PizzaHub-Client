@@ -1,10 +1,12 @@
-import { Geist, Geist_Mono } from "next/font/google"
+import { DM_Sans, Geist_Mono } from "next/font/google"
+
+import Footer from "@/components/home/footer"
+import Navbar from "@/components/home/navbar"
+import { ThemeProvider } from "@/components/theme-provider"
 
 import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'})
+const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-sans" })
 
 const fontMono = Geist_Mono({
   subsets: ["latin"],
@@ -16,10 +18,16 @@ export default function RootLayout({ children }) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", geist.variable)}
+      className={`${dmSans.variable} ${fontMono.variable} antialiased`}
     >
-      <body>
-        <ThemeProvider>{children}</ThemeProvider>
+      <body className={`${dmSans.className} bg-[#fff8ee] text-[#261c18]`}>
+        <ThemeProvider>
+          <Navbar />
+          <main className="mx-auto max-w-[1440px] space-y-6 px-5 py-5 md:space-y-7 md:px-8 md:py-8 lg:space-y-9 lg:px-[min(5.55vw,80px)] lg:py-[min(5.55vw,80px)]">
+            {children}
+          </main>
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   )
