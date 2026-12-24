@@ -2,7 +2,7 @@ import { requestDashboard } from "@/lib/dashboard-api"
 
 async function handleRequest(request, { params }) {
   const { path } = await params
-  if (!["admin", "vendor", "customer", "profile", "me", "overview", "menu"].includes(path[0])
+  if (!["admin", "vendor", "customer", "profile", "overview", "menu"].includes(path[0])
     || path.some((part) => !/^[a-zA-Z0-9-]+$/.test(part))) {
     return Response.json({ message: "Dashboard endpoint not found." }, { status: 404 })
   }
