@@ -1,7 +1,5 @@
 import { DM_Sans, Geist_Mono } from "next/font/google"
 
-import Footer from "@/components/home/footer"
-import Navbar from "@/components/home/navbar"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Toaster } from "@/components/ui/toast"
 
@@ -24,11 +22,7 @@ export default function RootLayout({ children }) {
       <body className={`${dmSans.className} bg-[#fff8ee] text-[#261c18]`}>
         <ThemeProvider>
           <Toaster />
-          <Navbar />
-          <main className="mx-auto max-w-[1440px] space-y-6 px-5 py-5 md:space-y-7 md:px-8 md:py-8 lg:space-y-9 lg:px-[min(5.55vw,80px)] lg:py-[min(5.55vw,80px)]">
-            {children}
-          </main>
-          <Footer />
+          {children}
         </ThemeProvider>
       </body>
     </html>

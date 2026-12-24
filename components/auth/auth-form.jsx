@@ -61,7 +61,7 @@ export default function AuthForm({
   const [pending, setPending] = useState("")
   const [error, setError] = useState("")
   const fields = isSignUp ? signUpFields : signInFields
-  const destination = returnToMenu ? "/#featured" : "/"
+  const destination = returnToMenu ? "/#featured" : "/dashboard"
 
   function showError(message) {
     setError(message)
@@ -140,6 +140,7 @@ export default function AuthForm({
       const { error } = await authClient.signIn.social({
         provider: "google",
         callbackURL: destination,
+        errorCallbackURL: "/sign-in",
       })
       if (error) showError("Could not continue with Google. Try again.")
     } catch {

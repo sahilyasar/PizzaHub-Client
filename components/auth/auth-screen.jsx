@@ -8,6 +8,7 @@ export default function AuthScreen({
   isSignUp = false,
   initialRole,
   returnToMenu,
+  googleError,
 }) {
   const googleEnabled = Boolean(
     process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET
@@ -64,6 +65,14 @@ export default function AuthScreen({
             </span>
           </p>
         </div>
+
+        {googleError && (
+          <p role="alert" className="text-sm text-red-800">
+            {googleError === "google_customer_only"
+              ? "Google sign-in is only for customers. Use email and password."
+              : "Could not continue with Google. Try again or sign in with email."}
+          </p>
+        )}
 
         <AuthForm
           isSignUp={isSignUp}
