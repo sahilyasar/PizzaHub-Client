@@ -3,5 +3,5 @@ import { requireDashboardUser } from "@/lib/dashboard-session"
 
 export default async function AdminOverview() {
   const user = await requireDashboardUser("admin")
-  return <DashboardOverview user={user} />
+  return <DashboardOverview role={user.role} name={user.name} />
 }

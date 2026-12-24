@@ -7,24 +7,13 @@ import { useState } from "react"
 
 import { signOut } from "@/components/auth/sign-out"
 import { Button, buttonVariants } from "@/components/ui/button"
+import { dashboardNavigation } from "@/lib/dashboard-navigation"
 import {
   Sheet,
   SheetContent,
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
-
-const sidebarItems = {
-  customer: ["My Orders", "Favorites", "Profile Settings"],
-  vendor: [
-    "My Menu Items",
-    "Add Menu Item",
-    "Customer Orders",
-    "Subscription",
-    "Profile Settings",
-  ],
-  admin: ["Manage Users", "Manage Menu Items", "Transactions"],
-}
 
 function SidebarContent({ role, roleName, closeMenu }) {
   const router = useRouter()
@@ -50,16 +39,21 @@ function SidebarContent({ role, roleName, closeMenu }) {
         >
           Overview
         </Link>
-        {sidebarItems[role].map((label) => (
-          <span
-            key={label}
-            aria-disabled="true"
-            title="Coming soon"
-            className="px-3 py-3 text-[#c8b7ad]"
-          >
-            {label}
-          </span>
-        ))}
+        {Object.entries(dashboardNavigation[role]).map(([section, label]) => {
+          const href = `${overview}/${section}`
+          const current = pathname === href || pathname.startsWith(`${href}/`)
+          return (
+            <Link
+              key={section}
+              href={href}
+              onClick={closeMenu}
+              aria-current={current ? "page" : undefined}
+              className="rounded-lg px-3 py-3 text-white hover:bg-white/10 aria-[current=page]:bg-[#c63c23]"
+            >
+              {label}
+            </Link>
+          )
+        })}
       </nav>
 
       <div className="mt-10 grid justify-items-start gap-4 text-sm text-[#dfcec2]">
@@ -78,6 +72,20 @@ function SidebarContent({ role, roleName, closeMenu }) {
         </Button>
       </div>
     </>
+  )
+}
+
+export function DashboardBreadcrumb({ role, roleName }) {
+  const pathname = usePathname()
+  const section = pathname.split("/")[3]
+  const label =
+    section === "profile"
+      ? "Profile Settings"
+      : dashboardNavigation[role][section] || "Overview"
+  return (
+    <p className="min-w-0 truncate text-sm text-[#75645c]">
+      {roleName} / {label}
+    </p>
   )
 }
 

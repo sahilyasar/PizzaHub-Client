@@ -85,9 +85,8 @@ export default function ProfileMenu({ user, inDashboard = false }) {
               Dashboard
             </DropdownMenuItem>
             <DropdownMenuItem
-              disabled
-              aria-label="Profile Settings (coming soon)"
-              className={menuItemClass}
+              render={<Link href={`/dashboard/${user.role}/profile`} />}
+              className={`${menuItemClass} cursor-pointer focus:bg-[#fff8ee]! focus:text-[#261c18]!`}
             >
               Profile Settings
             </DropdownMenuItem>

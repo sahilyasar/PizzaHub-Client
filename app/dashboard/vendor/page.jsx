@@ -3,5 +3,5 @@ import { requireDashboardUser } from "@/lib/dashboard-session"
 
 export default async function VendorOverview() {
   const user = await requireDashboardUser("vendor")
-  return <DashboardOverview user={user} />
+  return <DashboardOverview role={user.role} name={user.name} />
 }
