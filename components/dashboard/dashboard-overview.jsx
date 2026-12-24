@@ -62,17 +62,30 @@ const overviewContent = {
 const cardClass =
   "gap-2 rounded-2xl border border-[#eadacc] bg-white p-5 text-[#261c18] ring-0"
 
-function ActivityCard({ title, activity = [] }) {
-  const max = Math.max(1, ...activity.map((day) => day.count))
+const weekday = new Intl.DateTimeFormat("en", {
+  weekday: "short",
+  timeZone: "UTC",
+})
+
+function ActivityCard({ title, activity = [], startDate }) {
+  const days = startDate
+    ? Array.from({ length: 7 }, (_, index) => {
+        const day = new Date(startDate)
+        day.setUTCDate(day.getUTCDate() + index)
+        const date = day.toISOString().slice(0, 10)
+        return { date, label: weekday.format(day), count: activity[date] ?? 0 }
+      })
+    : activity
+  const max = Math.max(1, ...days.map((day) => day.count))
   return (
     <Card className={cardClass}>
       <h2 className="text-lg font-bold">{title}</h2>
       <p className="text-sm text-[#75645c]">Last 7 days</p>
       <div className="mt-3 grid h-36 grid-cols-7 gap-2">
-        {activity.map((day, index) => (
+        {days.map((day, index) => (
           <div
             className="flex min-w-0 flex-col justify-end text-center text-xs text-[#75645c]"
-            key={day.label}
+            key={day.date ?? day.label}
             aria-label={`${day.label}: ${day.count}`}
           >
             <span
@@ -143,11 +156,16 @@ export default function DashboardOverview({ role, name }) {
           <div
             className={`grid gap-5 xl:items-center ${content.secondChart ? "xl:grid-cols-2" : "xl:grid-cols-[3fr_2fr]"}`}
           >
-            <ActivityCard title={content.chart} activity={data.activity} />
+            <ActivityCard
+              title={content.chart}
+              activity={data.activity}
+              startDate={data.activityStart}
+            />
             {content.secondChart ? (
               <ActivityCard
                 title={content.secondChart}
                 activity={data.secondActivity}
+                startDate={data.activityStart}
               />
             ) : (
               <Card className={cardClass}>
@@ -157,7 +175,8 @@ export default function DashboardOverview({ role, name }) {
                 {role === "vendor" ? (
                   <>
                     <p className="font-bold">
-                      {data.plan} plan · {data.stats[1]} active items
+                      <span className="capitalize">{data.plan}</span> plan ·{" "}
+                      {data.stats[1]} active items
                     </p>
                     <Link
                       className="text-sm font-semibold text-[#a52d20] underline"

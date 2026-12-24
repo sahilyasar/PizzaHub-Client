@@ -7,6 +7,7 @@ import { Card } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { toast } from "@/components/ui/toast"
+import { formatMenuPrice } from "@/lib/utils"
 
 import DashboardAction from "./dashboard-action"
 import {
@@ -130,7 +131,7 @@ export default function CustomerFavorites() {
                   <div>
                     <h3 className="font-bold">{item.itemName}</h3>
                     <p className="text-sm text-[#75645c]">
-                      {item.vendorName} · ৳ {item.price}
+                      {item.vendorName} · {formatMenuPrice(item.price)}
                     </p>
                   </div>
                   <DashboardAction

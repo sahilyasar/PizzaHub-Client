@@ -21,6 +21,7 @@ import {
 export default function Subscription() {
   const { data, error, refresh } = useDashboardData("vendor/subscription")
   const [busy, setBusy] = useState(false)
+  const premium = data?.plan?.toLowerCase() === "premium"
 
   async function startCheckout() {
     setBusy(true)
@@ -49,8 +50,8 @@ export default function Subscription() {
         <>
           <Card className={cardClass}>
             <p>
-              Current plan: <strong>{data.plan}</strong> · {data.activeItems}{" "}
-              active items
+              Current plan: <strong>{premium ? "Premium" : "Free"}</strong> ·{" "}
+              {data.activeItems} active items
             </p>
             {data.expiresAt && (
               <p className="text-sm text-[#75645c]">
@@ -76,7 +77,7 @@ export default function Subscription() {
                 <li>Premium restaurant badge</li>
                 <li>Featured menu placement</li>
               </ul>
-              {data.plan === "Premium" ? (
+              {premium ? (
                 <DashboardAction
                   path="vendor/subscription/cancel"
                   method="POST"

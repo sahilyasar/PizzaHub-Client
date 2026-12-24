@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { menuItems } from "@/lib/home-menu"
+import { formatMenuPrice } from "@/lib/utils"
 
 function MenuCard({ item }) {
   return (
@@ -35,7 +36,7 @@ function MenuCard({ item }) {
       </p>
       <div className="mt-auto flex items-center gap-3">
         <strong className="text-lg text-[#c63c23] md:text-xl">
-          ৳ {item.price}
+          {formatMenuPrice(item.price)}
         </strong>
         <span
           className="hidden text-[13px] text-[#75645c] md:inline"

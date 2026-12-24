@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { toast } from "@/components/ui/toast"
 import { menuItems } from "@/lib/home-menu"
+import { formatMenuPrice } from "@/lib/utils"
 
 import DashboardAction from "./dashboard-action"
 import {
@@ -78,7 +79,8 @@ export function VendorMenu() {
           <div className="min-w-0 flex-1">
             <h2 className="font-bold">{item.itemName}</h2>
             <p className="text-sm text-[#75645c]">
-              {item.category} · ৳ {item.price} · {formatDate(item.createdAt)}
+              {item.category} · {formatMenuPrice(item.price)} ·{" "}
+              {formatDate(item.createdAt)}
             </p>
           </div>
           <StatusBadge

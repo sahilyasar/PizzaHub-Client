@@ -4,6 +4,7 @@ import { useState } from "react"
 
 import { Card } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
+import { formatMenuPrice } from "@/lib/utils"
 import {
   Table,
   TableBody,
@@ -153,7 +154,8 @@ export function ManageMenuItems() {
             <div className="min-w-0 flex-1">
               <h2 className="font-bold">{item.itemName}</h2>
               <p className="text-sm text-[#75645c]">
-                {item.vendorName} · {item.category} · ৳ {item.price}
+                {item.vendorName} · {item.category} ·{" "}
+                {formatMenuPrice(item.price)}
               </p>
             </div>
             <StatusBadge status={item.status} />
