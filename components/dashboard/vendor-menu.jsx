@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { toast } from "@/components/ui/toast"
-import { menuItems } from "@/lib/home-menu"
+import { menuCategories } from "@/lib/home-menu"
 import { formatMenuPrice } from "@/lib/utils"
 
 import DashboardAction from "./dashboard-action"
@@ -30,7 +30,7 @@ import {
   useDashboardData,
 } from "./dashboard-data"
 
-const categories = menuItems.map((item) => item.category)
+const categories = menuCategories.map((category) => category.name)
 const itemFields = {
   itemName: { label: "Item Name", maxLength: 100 },
   price: {

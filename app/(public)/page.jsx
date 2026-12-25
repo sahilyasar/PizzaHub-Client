@@ -8,11 +8,11 @@ export const metadata = {
   description: "Discover local pizza shops and find your next favorite slice.",
 }
 
-export default function HomePage() {
+export default function HomePage({ searchParams }) {
   return (
     <>
       <Hero />
-      <FeaturedMenu />
+      <FeaturedMenu searchParams={searchParams} />
       <WhyPizzaHub />
       <HowItWorks />
     </>

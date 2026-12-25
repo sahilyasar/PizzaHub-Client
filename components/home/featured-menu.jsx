@@ -1,74 +1,70 @@
-"use client"
-
 import Image from "next/image"
 import Link from "next/link"
-import { useState } from "react"
 
 import { Badge } from "@/components/ui/badge"
-import { Button, buttonVariants } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
-import { menuItems } from "@/lib/home-menu"
+import { menuCategories } from "@/lib/home-menu"
 import { formatMenuPrice } from "@/lib/utils"
 
 function MenuCard({ item }) {
   return (
     <Card className="gap-2.5 rounded-2xl border border-[#eadacc] bg-white p-2.5 text-[#261c18] ring-0 sm:p-3">
-      <div className="relative aspect-[5/4] overflow-hidden rounded-xl md:aspect-[2.16/1]">
-        <Image
-          src={item.image}
-          alt={item.name}
-          fill
-          sizes="(max-width: 1023px) 50vw, 420px"
-          className="object-cover"
-        />
-      </div>
+      {item.images?.[0] && (
+        <div className="relative aspect-[5/4] overflow-hidden rounded-xl md:aspect-[2.16/1]">
+          <Image
+            src={item.images[0]}
+            alt={item.itemName}
+            fill
+            unoptimized
+            sizes="(max-width: 1023px) 50vw, 420px"
+            className="object-cover"
+          />
+        </div>
+      )}
       <Badge className="h-auto! rounded-md! bg-transparent! p-0 text-[10px] font-medium text-[#af301b]! md:bg-[#f9e9da]! md:px-2 md:py-1.5 md:text-xs">
         {item.category}
       </Badge>
       <h3 className="text-base leading-tight font-bold md:text-[22px]">
-        {item.name}
+        {item.itemName}
       </h3>
       <p className="text-[11px] text-[#75645c] md:text-[13px]">
-        {item.vendor} · {item.location}
+        {item.vendorName} · {item.location}
         {item.premium && (
           <span className="hidden lg:inline"> · Premium vendor</span>
         )}
       </p>
-      <div className="mt-auto flex items-center gap-3">
-        <strong className="text-lg text-[#c63c23] md:text-xl">
-          {formatMenuPrice(item.price)}
-        </strong>
-        <span
-          className="hidden text-[13px] text-[#75645c] md:inline"
-          aria-label="Rating: 4.8 out of 5"
-        >
-          ★ 4.8
-        </span>
-      </div>
-      <Link
-        href={{ pathname: "/sign-in", query: { next: `/menu/${item.id}` } }}
-        aria-label={`View details for ${item.name}`}
-        className={buttonVariants({
-          variant: "outline",
-          className:
-            "h-11 w-full border-[#eadacc]! bg-white! font-bold! text-[#261c18] hover:bg-[#fff8ee]!",
-        })}
-      >
-        View details
-      </Link>
+      <strong className="mt-auto text-lg text-[#c63c23] md:text-xl">
+        {formatMenuPrice(item.price)}
+      </strong>
     </Card>
   )
 }
 
-export default function FeaturedMenu() {
-  const [selectedCategory, setSelectedCategory] = useState("")
-  let featuredItems = menuItems
-
-  if (selectedCategory) {
-    featuredItems = menuItems.filter(
-      (item) => item.category === selectedCategory
-    )
+async function getFeaturedItems(category) {
+  try {
+    const server = process.env.PIZZAHUB_SERVER_URL || "http://localhost:8000"
+    const url = new URL("/api/menu", server)
+    url.searchParams.set("featured", "true")
+    if (category) url.searchParams.set("category", category)
+    const response = await fetch(url, {
+      cache: "no-store",
+      signal: AbortSignal.timeout(5000),
+    })
+    if (!response.ok) return null
+    const items = await response.json()
+    return Array.isArray(items) ? items : null
+  } catch {
+    return null
   }
+}
+
+export default async function FeaturedMenu({ searchParams }) {
+  const { category } = await searchParams
+  const selectedCategory = menuCategories.find(
+    (entry) => entry.name === category
+  )?.name
+  const featuredItems = await getFeaturedItems(selectedCategory)
 
   return (
     <>
@@ -86,19 +82,22 @@ export default function FeaturedMenu() {
           </span>
         </p>
         <div className="mt-4 grid grid-cols-3 items-start gap-2.5 md:gap-3 lg:grid-cols-6 lg:gap-4">
-          {menuItems.map((item) => (
-            <a
+          {menuCategories.map((category) => (
+            <Link
               className="rounded-2xl border border-[#eadacc] bg-white p-1.5 hover:ring-2 hover:ring-[#c63c23] aria-[current=true]:ring-2 aria-[current=true]:ring-[#c63c23] md:p-2.5"
-              href="#featured"
-              key={item.category}
-              onClick={() => setSelectedCategory(item.category)}
+              href={{
+                pathname: "/",
+                query: { category: category.name },
+                hash: "featured",
+              }}
+              key={category.name}
               aria-current={
-                selectedCategory === item.category ? "true" : undefined
+                selectedCategory === category.name ? "true" : undefined
               }
             >
               <div className="relative aspect-[1.48/1] overflow-hidden rounded-lg">
                 <Image
-                  src={item.image}
+                  src={category.image}
                   alt=""
                   fill
                   sizes="(max-width: 1023px) 33vw, 200px"
@@ -106,9 +105,9 @@ export default function FeaturedMenu() {
                 />
               </div>
               <span className="mt-1.5 block text-xs leading-tight font-bold md:text-sm">
-                {item.category}
+                {category.name}
               </span>
-            </a>
+            </Link>
           ))}
         </div>
       </section>
@@ -143,20 +142,30 @@ export default function FeaturedMenu() {
             </p>
           </div>
           {selectedCategory && (
-            <Button
-              variant="outline"
-              className="border-[#eadacc]! bg-white! text-[#261c18]"
-              onClick={() => setSelectedCategory("")}
+            <Link
+              href="/#featured"
+              className={buttonVariants({
+                variant: "outline",
+                className: "border-[#eadacc]! bg-white! text-[#261c18]",
+              })}
             >
               Show all
-            </Button>
+            </Link>
           )}
         </div>
-        <div className="mt-5 grid grid-cols-2 gap-3 md:gap-5 lg:mt-9 lg:grid-cols-3">
-          {featuredItems.map((item) => (
-            <MenuCard item={item} key={item.id} />
-          ))}
-        </div>
+        {featuredItems?.length ? (
+          <div className="mt-5 grid grid-cols-2 gap-3 md:gap-5 lg:mt-9 lg:grid-cols-3">
+            {featuredItems.map((item) => (
+              <MenuCard item={item} key={item._id} />
+            ))}
+          </div>
+        ) : (
+          <p className="mt-5 rounded-2xl border border-[#eadacc] bg-white p-5 text-sm text-[#75645c]">
+            {featuredItems
+              ? "No featured items available yet."
+              : "The menu is unavailable right now. Try again later."}
+          </p>
+        )}
       </section>
     </>
   )
