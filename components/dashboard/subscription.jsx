@@ -1,9 +1,10 @@
 "use client"
 
+import Link from "next/link"
 import { useState } from "react"
 
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { toast } from "@/components/ui/toast"
 
@@ -14,6 +15,7 @@ import {
   DashboardTitle,
   DataMessage,
   formatDate,
+  outlineClass,
   primaryClass,
   useDashboardData,
 } from "./dashboard-data"
@@ -55,7 +57,9 @@ export default function Subscription() {
             </p>
             {data.expiresAt && (
               <p className="text-sm text-[#75645c]">
-                {data.renews ? "Current billing period ends" : "Premium access ends"}{" "}
+                {data.renews
+                  ? "Current billing period ends"
+                  : "Premium access ends"}{" "}
                 {formatDate(data.expiresAt)}.
               </p>
             )}
@@ -74,7 +78,8 @@ export default function Subscription() {
               <Badge className="bg-[#f9e9da]! text-[#af301b]!">Premium</Badge>
               <h2 className="text-xl font-bold">Premium plan</h2>
               <p className="text-sm text-[#75645c]">
-                One payment for {data.accessDays ?? 30} days of access. No automatic renewal.
+                One payment for {data.accessDays ?? 30} days of access. No
+                automatic renewal.
               </p>
               <ul className="list-disc space-y-2 pl-5 text-sm text-[#75645c]">
                 <li>Unlimited active menu items</li>
@@ -100,6 +105,17 @@ export default function Subscription() {
                 >
                   {busy ? "Opening checkout…" : "Upgrade to Premium"}
                 </Button>
+              )}
+              {!premium && data.hasCheckout && (
+                <Link
+                  href="/payment/success"
+                  className={buttonVariants({
+                    variant: "outline",
+                    className: outlineClass,
+                  })}
+                >
+                  Check payment
+                </Link>
               )}
               {!data.checkoutEnabled && (
                 <p className="text-sm text-[#75645c]">

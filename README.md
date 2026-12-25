@@ -13,7 +13,7 @@ Open [http://localhost:3000](http://localhost:3000). React components use `.jsx`
 
 ## Vendor Premium checkout
 
-The Subscription page uses the protected Express checkout route. Premium is a one-time payment for a fixed access period (30 days by default). Set `STRIPE_SECRET_KEY`, `STRIPE_PRICE_ID` (a one-time Stripe price), and `STRIPE_WEBHOOK_SECRET` in **PizzaHub-Server**. See the [server setup](https://github.com/sahilyasar/PizzaHub-Server#stripe-premium) for the webhook events and access period configuration.
+The Subscription page uses the protected Express checkout route. Premium is a one-time payment for a fixed access period (30 days by default). Set `STRIPE_SECRET_KEY` and `STRIPE_PRICE_ID` (a one-time Stripe price) in **PizzaHub-Server**. The return page asks Express to verify the payment with Stripe. Vendors who close Checkout can use **Check payment** on the Subscription page.
 
 ## Adding components
 
