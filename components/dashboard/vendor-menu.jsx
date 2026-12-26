@@ -235,7 +235,7 @@ export function MenuItemForm({ item }) {
               className={inputClass}
             />
             <p className="text-xs text-[#75645c]">
-              Upload up to four images, 5 MB each. Images are saved to ImgBB.
+              Upload up to four images, 5 MB each.
             </p>
           </div>
           {error && (
