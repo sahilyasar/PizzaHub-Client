@@ -38,8 +38,6 @@ npm --prefix PizzaHub-Client ci
 npm --prefix PizzaHub-Server ci
 ```
 
-Create `PizzaHub-Client/.env.local` and `PizzaHub-Server/.env` using the variable names below. Keep real credentials out of Git.
-
 ## Environment variables
 
 ### Client — `PizzaHub-Client/.env.local`
