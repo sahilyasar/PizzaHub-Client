@@ -8,7 +8,7 @@ export default async function SignUpPage({ searchParams }) {
     <AuthScreen
       isSignUp
       initialRole={role === "vendor" ? "vendor" : "customer"}
-      returnToMenu={typeof next === "string" && next.startsWith("/menu/")}
+      next={next}
     />
   )
 }

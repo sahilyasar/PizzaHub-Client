@@ -37,6 +37,17 @@ function MenuCard({ item }) {
       <strong className="mt-auto text-lg text-[#c63c23] md:text-xl">
         {formatMenuPrice(item.price)}
       </strong>
+      <Link
+        href={`/menu/${item._id}`}
+        aria-label={`View details for ${item.itemName}`}
+        className={buttonVariants({
+          variant: "outline",
+          className:
+            "h-11 w-full border-[#eadacc]! bg-white! font-bold text-[#261c18]! hover:bg-[#fff8ee]!",
+        })}
+      >
+        View details
+      </Link>
     </Card>
   )
 }

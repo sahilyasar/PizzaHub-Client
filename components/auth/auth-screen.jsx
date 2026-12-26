@@ -7,12 +7,18 @@ import AuthForm from "./auth-form"
 export default function AuthScreen({
   isSignUp = false,
   initialRole,
-  returnToMenu,
+  next,
   googleError,
 }) {
   const googleEnabled = Boolean(
     process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET
   )
+  const menuReturnPath =
+    typeof next === "string" && next.startsWith("/menu/")
+      ? /^\/menu\/[a-f\d]{24}(?:\/order)?$/i.test(next)
+        ? next
+        : "/#featured"
+      : undefined
 
   return (
     <section
@@ -78,7 +84,7 @@ export default function AuthScreen({
           isSignUp={isSignUp}
           initialRole={initialRole}
           googleEnabled={googleEnabled}
-          returnToMenu={returnToMenu}
+          menuReturnPath={menuReturnPath}
         />
       </Card>
     </section>

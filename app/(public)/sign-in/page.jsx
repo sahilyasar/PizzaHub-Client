@@ -6,7 +6,7 @@ export default async function SignInPage({ searchParams }) {
   const { next, error } = await searchParams
   return (
     <AuthScreen
-      returnToMenu={typeof next === "string" && next.startsWith("/menu/")}
+      next={next}
       googleError={typeof error === "string" ? error : undefined}
     />
   )

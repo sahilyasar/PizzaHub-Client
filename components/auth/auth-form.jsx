@@ -54,14 +54,17 @@ export default function AuthForm({
   isSignUp,
   initialRole = "customer",
   googleEnabled,
-  returnToMenu,
+  menuReturnPath,
 }) {
   const router = useRouter()
   const [role, setRole] = useState(initialRole)
   const [pending, setPending] = useState("")
   const [error, setError] = useState("")
   const fields = isSignUp ? signUpFields : signInFields
-  const destination = returnToMenu ? "/#featured" : "/dashboard"
+  const destination = menuReturnPath || "/dashboard"
+  const nextQuery = menuReturnPath
+    ? { next: menuReturnPath === "/#featured" ? "/menu/" : menuReturnPath }
+    : {}
 
   function showError(message) {
     setError(message)
@@ -140,7 +143,9 @@ export default function AuthForm({
       const { error } = await authClient.signIn.social({
         provider: "google",
         callbackURL: destination,
-        errorCallbackURL: "/sign-in",
+        errorCallbackURL: menuReturnPath
+          ? `/sign-in?${new URLSearchParams(nextQuery)}`
+          : "/sign-in",
       })
       if (error) showError("Could not continue with Google. Try again.")
     } catch {
@@ -152,7 +157,7 @@ export default function AuthForm({
 
   const otherPage = {
     pathname: isSignUp ? "/sign-in" : "/sign-up",
-    query: returnToMenu ? { next: "/menu/" } : {},
+    query: nextQuery,
   }
 
   return (
