@@ -21,14 +21,23 @@ export default function PaymentResult({ success, sessionId }) {
       { sessionId },
       controller.signal
     )
-      .then(({ active }) =>
+      .then(({ active, pending }) => {
+        if (pending) {
+          setResult({
+            title: "Payment processing",
+            message:
+              "We’re waiting for confirmation from Stripe. Check again in a moment.",
+            retry: true,
+          })
+          return
+        }
         setResult({
           title: "Payment confirmed",
           message: active
             ? "Your restaurant has Premium access."
             : "This payment was already verified and its Premium access has ended.",
         })
-      )
+      })
       .catch((error) => {
         if (!controller.signal.aborted)
           setResult({
@@ -45,7 +54,7 @@ export default function PaymentResult({ success, sessionId }) {
     ? (result?.title ?? "Checking your payment…")
     : "Payment cancelled"
   const message = success
-    ? (result?.message ?? "We’re checking your payment with Stripe.")
+    ? (result?.message ?? "We’re checking for confirmation from Stripe.")
     : "You can return to your subscription page at any time."
 
   return (

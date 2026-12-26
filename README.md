@@ -29,7 +29,7 @@ For Google sign-in, also set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` and r
 
 ## Vendor Premium checkout
 
-The Subscription page uses the protected Express checkout route. Premium is a one-time payment for a fixed access period (30 days by default). Set `STRIPE_SECRET_KEY` and `STRIPE_PRICE_ID` (a one-time Stripe price) in **PizzaHub-Server**. The return page asks Express to verify the payment with Stripe. Vendors who close Checkout can use **Check payment** on the Subscription page.
+The Subscription page uses the protected Express checkout route. Premium is a one-time payment for a fixed access period (30 days by default). Set `STRIPE_SECRET_KEY`, `STRIPE_PRICE_ID` (a one-time Stripe price), and `STRIPE_WEBHOOK_SECRET` in **PizzaHub-Server**. Express activates Premium only after a signed Stripe webhook confirms payment. The return page checks that status; vendors who close Checkout can use **Check payment** on the Subscription page.
 
 ## Adding components
 
