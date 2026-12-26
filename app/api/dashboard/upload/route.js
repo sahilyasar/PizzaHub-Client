@@ -30,7 +30,7 @@ export async function POST(request) {
   const key = process.env.IMGBB_API_KEY
   if (!key)
     return Response.json(
-      { message: "ImgBB is not configured." },
+      { message: "Image uploads are currently unavailable." },
       { status: 503 }
     )
 
@@ -69,7 +69,7 @@ export async function POST(request) {
     const result = await response.json()
     if (!response.ok || !result.success || !result.data?.url) {
       return Response.json(
-        { message: "ImgBB could not upload this image." },
+        { message: "Image upload failed. Try again." },
         { status: 502 }
       )
     }

@@ -133,22 +133,21 @@ export function MenuItemForm({ item }) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState("")
   const editing = Boolean(item)
+  const hasImages = Boolean(item?.images?.length)
 
   async function handleSubmit(event) {
     event.preventDefault()
     const form = new FormData(event.currentTarget)
-    const files = form.getAll("photos").filter((file) => file.size > 0)
-    if (files.length > 4) {
-      setError("Choose up to four images.")
+    const photo = form.get("photo")
+    if (!hasImages && !photo?.size) {
+      setError("Choose an image for this menu item.")
       return
     }
     setBusy(true)
     setError("")
     try {
-      const images = files.length
-        ? await Promise.all(files.map(uploadPhoto))
-        : undefined
-      form.delete("photos")
+      const images = photo?.size ? [await uploadPhoto(photo)] : undefined
+      form.delete("photo")
       const fields = Object.fromEntries(form)
       await dashboardRequest(
         editing ? `vendor/items/${item._id}` : "vendor/items",
@@ -215,10 +214,10 @@ export function MenuItemForm({ item }) {
             />
           </div>
           <div className="grid gap-2">
-            <Label htmlFor="photos">
-              {editing ? "Replace item images (optional)" : "Item image"}
+            <Label htmlFor="photo">
+              {hasImages ? "Replace item image (optional)" : "Item image"}
             </Label>
-            {!!item?.images?.length && (
+            {hasImages && (
               <div className="flex flex-wrap gap-2">
                 {item.images.map((url) => (
                   <Photo src={url} alt={item.itemName} key={url} />
@@ -226,16 +225,16 @@ export function MenuItemForm({ item }) {
               </div>
             )}
             <Input
-              id="photos"
-              name="photos"
+              id="photo"
+              name="photo"
               type="file"
               accept="image/jpeg,image/png,image/webp,image/gif"
-              multiple
-              required={!editing}
+              aria-describedby="photo-help"
+              required={!hasImages}
               className={inputClass}
             />
-            <p className="text-xs text-[#75645c]">
-              Upload up to four images, 5 MB each.
+            <p id="photo-help" className="text-xs text-[#75645c]">
+              JPEG, PNG, WebP, or GIF. Maximum size: 5 MB.
             </p>
           </div>
           {error && (
