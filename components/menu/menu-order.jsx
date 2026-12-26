@@ -28,14 +28,14 @@ export default function MenuOrder({ item, customerName }) {
       </header>
 
       <div className="grid items-start gap-5 md:grid-cols-[2fr_1fr]">
-        <Card className="gap-4 border border-[#eadacc] bg-white p-5 ring-0 md:p-7">
+        <Card className="gap-4 border border-[#eadacc] bg-white p-5 text-[#261c18] ring-0 md:p-7">
           <h2 className="text-xl font-bold">Delivery details</h2>
           <p className="text-sm text-[#75645c]">
             Customer: {customerName} · Vendor: {item.vendorName}
           </p>
           <OrderForm itemId={item._id} />
         </Card>
-        <Card className="gap-3 border border-[#eadacc] bg-white p-5 ring-0">
+        <Card className="gap-3 border border-[#eadacc] bg-white p-5 text-[#261c18] ring-0">
           <h2 className="text-lg font-bold">Order summary</h2>
           {item.images?.[0] && (
             <div className="relative aspect-video overflow-hidden rounded-lg">

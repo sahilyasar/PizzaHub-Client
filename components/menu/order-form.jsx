@@ -14,6 +14,9 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { toast } from "@/components/ui/toast"
 
+const textareaClass =
+  "min-h-20 border-[#eadacc]! bg-white! text-[#261c18] placeholder:text-[#75645c]"
+
 export default function OrderForm({ itemId }) {
   const router = useRouter()
   const [busy, setBusy] = useState(false)
@@ -50,7 +53,7 @@ export default function OrderForm({ itemId }) {
           name="deliveryDate"
           type="date"
           required
-          className={inputClass}
+          className={`${inputClass} scheme-light`}
         />
       </div>
       <div className="grid gap-2">
@@ -61,7 +64,7 @@ export default function OrderForm({ itemId }) {
           maxLength={500}
           required
           placeholder="House, road, area, city"
-          className="min-h-20 border-[#eadacc]! bg-white!"
+          className={textareaClass}
         />
       </div>
       <div className="grid gap-2">
@@ -73,7 +76,7 @@ export default function OrderForm({ itemId }) {
           name="message"
           maxLength={500}
           placeholder="Any special instructions for the kitchen?"
-          className="min-h-20 border-[#eadacc]! bg-white!"
+          className={textareaClass}
         />
       </div>
       {error && (
