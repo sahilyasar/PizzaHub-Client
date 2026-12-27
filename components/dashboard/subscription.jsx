@@ -119,7 +119,7 @@ export default function Subscription() {
               )}
               {!data.checkoutEnabled && (
                 <p className="text-sm text-[#75645c]">
-                  Stripe checkout isn’t configured yet.
+                  Premium checkout is currently unavailable. Try again later.
                 </p>
               )}
             </Card>

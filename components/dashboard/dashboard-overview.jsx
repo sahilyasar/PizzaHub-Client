@@ -21,7 +21,7 @@ const overviewContent = {
   customer: {
     stats: [
       ["Total orders", "All time"],
-      ["Pending", "Waiting for restaurant"],
+      ["Pending", "Awaiting restaurant response"],
       ["Accepted", "Confirmed requests"],
       ["Rejected", "Not accepted"],
     ],
@@ -242,7 +242,7 @@ export default function DashboardOverview({ role, name }) {
                         colSpan={content.columns.length}
                         className="px-4 py-6 text-center whitespace-normal text-[#75645c]"
                       >
-                        Nothing to show yet.
+                        No records available yet.
                       </TableCell>
                     </TableRow>
                   )}

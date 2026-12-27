@@ -2,6 +2,21 @@ import Link from "next/link"
 
 export default function Footer() {
   const year = new Date().getFullYear()
+  const contactEmail = process.env.PIZZAHUB_CONTACT_EMAIL?.trim()
+  const contactHref = contactEmail
+    ? "mailto:" + contactEmail
+    : "/sign-up?role=vendor"
+  const socialLinks = [
+    ["Instagram", process.env.PIZZAHUB_INSTAGRAM_URL],
+    ["Facebook", process.env.PIZZAHUB_FACEBOOK_URL],
+    ["X", process.env.PIZZAHUB_X_URL],
+  ].filter(([, href]) => {
+    try {
+      return new URL(href).protocol === "https:"
+    } catch {
+      return false
+    }
+  })
 
   return (
     <footer className="bg-[#2b211e] text-white">
@@ -11,9 +26,9 @@ export default function Footer() {
         </Link>
         <p className="text-sm text-[#dfcec2]">
           <span className="md:hidden">Fresh pizza from local kitchens.</span>
-          <span className="hidden md:inline">
-            Local kitchens. Fresh pizza. Delivered when you want it.
-          </span>
+          {socialLinks.length > 0 && (
+            <span className="hidden md:inline"> / </span>
+          )}
         </p>
         <nav
           aria-label="Footer navigation"
@@ -27,22 +42,16 @@ export default function Footer() {
             Browse menu
           </Link>{" "}
           ·
-          <a href="mailto:hello@pizzahub.example" className="hover:underline">
-            Contact
+          <a href={contactHref} className="hover:underline">
+            {contactEmail ? "Contact" : "Become a vendor"}
           </a>
           <span className="hidden md:inline">·</span>
           <div className="flex w-full gap-1.5 pt-1.5 md:w-auto md:pt-0">
-            <a href="https://www.instagram.com/" className="hover:underline">
-              Instagram
-            </a>{" "}
-            ·
-            <a href="https://www.facebook.com/" className="hover:underline">
-              Facebook
-            </a>{" "}
-            ·
-            <a href="https://x.com/" className="hover:underline">
-              X
-            </a>
+            {socialLinks.map(([label, href]) => (
+              <a key={label} href={href} className="hover:underline">
+                {label}
+              </a>
+            ))}
           </div>
         </nav>
         <p className="text-xs text-[#dfcec2]">© {year} PizzaHub</p>
@@ -77,26 +86,31 @@ export default function Footer() {
         <div>
           <h2 className="mb-1 font-bold">Get in touch</h2>
           <div className="space-y-1 text-[13px] text-[#dfcec2]">
-            <a href="mailto:hello@pizzahub.example" className="hover:underline">
-              hello@pizzahub.example
+            <a href={contactHref} className="hover:underline">
+              {contactEmail || "Join as a vendor"}
             </a>
             <p>Dhaka, Bangladesh</p>
           </div>
         </div>
         <div>
-          <h2 className="mb-1 font-bold">Social</h2>
+          <h2 className="mb-1 font-bold">
+            {socialLinks.length ? "Social" : "Ordering"}
+          </h2>
           <p className="text-[13px] text-[#dfcec2]">
-            <a href="https://www.instagram.com/" className="hover:underline">
-              Instagram
-            </a>{" "}
-            ·{" "}
-            <a href="https://www.facebook.com/" className="hover:underline">
-              Facebook
-            </a>{" "}
-            ·{" "}
-            <a href="https://x.com/" className="hover:underline">
-              X
-            </a>
+            {socialLinks.length ? (
+              socialLinks.map(([label, href], index) => (
+                <span key={label}>
+                  {index > 0 && " / "}
+                  <a href={href} className="hover:underline">
+                    {label}
+                  </a>
+                </span>
+              ))
+            ) : (
+              <Link href="/#how-it-works" className="hover:underline">
+                How it works
+              </Link>
+            )}
           </p>
         </div>
         <p className="col-span-full text-xs text-[#dfcec2]">

@@ -2,7 +2,7 @@ const steps = [
   {
     title: "Choose a pizza",
     mobileTitle: "Choose your pizza",
-    description: "Browse by category or kitchen.",
+    description: "Browse categories and compare menu items.",
   },
   {
     title: "Place your order",
@@ -27,11 +27,11 @@ export default function HowItWorks() {
         className="text-[30px] leading-tight font-bold tracking-tight lg:text-[32px]"
       >
         <span className="lg:hidden">How it works</span>
-        <span className="hidden lg:inline">From craving to your door</span>
+        <span className="hidden lg:inline">How to order</span>
       </h2>
       <p className="mt-2 text-sm text-[#75645c] md:text-base">
         <span className="md:hidden">
-          Choose a pizza, order and track your delivery.
+          Choose a pizza, request delivery and check your order status.
         </span>
         <span className="hidden md:inline lg:hidden">
           Choose a pizza → request delivery → track your order.

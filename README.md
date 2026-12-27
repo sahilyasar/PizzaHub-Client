@@ -38,31 +38,7 @@ npm --prefix PizzaHub-Client ci
 npm --prefix PizzaHub-Server ci
 ```
 
-## Environment variables
-
-### Client — `PizzaHub-Client/.env.local`
-
-| Variable                                                                                      | Purpose                                                |
-| --------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| `MONGODB_URI`                                                                                 | MongoDB connection string for Better Auth              |
-| `BETTER_AUTH_URL`                                                                             | Frontend origin; locally `http://localhost:3000`       |
-| `BETTER_AUTH_SECRET`                                                                          | Private, randomly generated authentication secret      |
-| `PIZZAHUB_SERVER_URL`                                                                         | Express origin; locally `http://localhost:8000`        |
-| `IMGBB_API_KEY`                                                                               | Server-side ImgBB key for menu and profile photos      |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`                                                    | Optional Google OAuth credentials for customer sign-in |
-| `PIZZAHUB_CONTACT_EMAIL`, `PIZZAHUB_INSTAGRAM_URL`, `PIZZAHUB_FACEBOOK_URL`, `PIZZAHUB_X_URL` | Optional footer contact and social links               |
-
-### API — `PizzaHub-Server/.env`
-
-| Variable                | Purpose                                                                        |
-| ----------------------- | ------------------------------------------------------------------------------ |
-| `MONGODB_URI`           | Connection string for the shared MongoDB database                              |
-| `BETTER_AUTH_URL`       | The same frontend origin configured on the client                              |
-| `PORT`                  | Optional local API port; defaults to `8000`                                    |
-| `STRIPE_SECRET_KEY`     | Backend Stripe API key                                                         |
-| `STRIPE_PRICE_ID`       | One-time Premium Price ID from the same Stripe account and mode as the API key |
-| `STRIPE_WEBHOOK_SECRET` | Signing secret for the local listener or deployed Stripe endpoint              |
-| `PREMIUM_ACCESS_DAYS`   | Optional Premium duration; defaults to `30` days                               |
+For local client configuration, see [`.env.example`](.env.example).
 
 ## Local running instructions
 

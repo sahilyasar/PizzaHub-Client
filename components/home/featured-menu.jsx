@@ -89,7 +89,7 @@ export default async function FeaturedMenu({ searchParams }) {
         <p className="mt-2 hidden text-[#75645c] md:block">
           <span className="lg:hidden">Explore our six categories.</span>
           <span className="hidden lg:inline">
-            Explore the menu, from classics to sweet endings.
+            Browse pizzas, sides, drinks and desserts.
           </span>
         </p>
         <div className="mt-4 grid grid-cols-3 items-start gap-2.5 md:gap-3 lg:grid-cols-6 lg:gap-4">
@@ -143,10 +143,10 @@ export default async function FeaturedMenu({ searchParams }) {
               {selectedCategory || (
                 <>
                   <span className="lg:hidden">
-                    Fresh picks from local kitchens.
+                    Featured items from local kitchens.
                   </span>
                   <span className="hidden lg:inline">
-                    Fresh picks from approved local kitchens.
+                    Featured items from approved local kitchens.
                   </span>
                 </>
               )}

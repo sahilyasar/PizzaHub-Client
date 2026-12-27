@@ -46,14 +46,14 @@ export default function Hero() {
         </h1>
         <p className="mt-4 leading-snug text-[#efded4] lg:mt-5 lg:text-[min(1.39vw,20px)]">
           <span className="md:hidden">
-            Fresh slices from your neighborhood, delivered when you want them.
+            Order pizza from local kitchens for your chosen delivery date.
           </span>
           <span className="hidden md:inline lg:hidden">
             Discover freshly baked pizza from your neighborhood.
           </span>
           <span className="hidden lg:inline">
-            The best slices from your neighborhood, baked fresh and delivered
-            when you want them.
+            Find pizza from local kitchens and request delivery for a date that
+            suits you.
           </span>
         </p>
         <Link
@@ -63,11 +63,11 @@ export default function Hero() {
               "mt-4 h-[42px] w-full bg-[#c63c23]! font-bold! text-white hover:bg-red-800! md:w-[220px] lg:mt-5 lg:w-[min(17.36vw,250px)]",
           })}
         >
-          Explore pizza menu{" "}
+          Browse pizzas{" "}
           <ArrowRight className="hidden lg:block" aria-hidden="true" />
         </Link>
         <p className="mt-5 hidden text-[13px] text-[#efded4] lg:block">
-          Explore local pizzerias and discover something delicious.
+          Browse menus and choose your next pizza.
         </p>
       </motion.div>
     </section>

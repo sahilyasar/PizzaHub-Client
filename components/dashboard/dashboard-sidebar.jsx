@@ -80,7 +80,7 @@ export function DashboardBreadcrumb({ role, roleName }) {
   const section = pathname.split("/")[3]
   const label =
     section === "profile"
-      ? "Profile Settings"
+      ? "Profile settings"
       : dashboardNavigation[role][section] || "Overview"
   return (
     <p className="min-w-0 truncate text-sm text-[#75645c]">

@@ -6,12 +6,12 @@ const benefits = [
     description: "Support neighborhood restaurants.",
   },
   {
-    title: "Freshly prepared",
-    description: "Discover menus from trusted vendors.",
-    mobileDescription: "Menus from trusted vendors.",
+    title: "Approved vendors",
+    description: "Browse menus reviewed before publication.",
+    mobileDescription: "Browse approved menus.",
   },
   {
-    title: "Delivery on your terms",
+    title: "Scheduled delivery",
     description: "Schedule a date and track your request.",
     mobileTitle: "Scheduled delivery",
     mobileDescription: "Choose a date and track your order.",
@@ -28,12 +28,15 @@ export default function WhyPizzaHub() {
         Why PizzaHub?
       </h2>
       <p className="mt-2 text-sm text-[#75645c] md:text-base">
-        <span className="md:hidden">Your favorite pizza, made simple.</span>
+        <span className="md:hidden">
+          Find local pizza and choose a delivery date.
+        </span>
         <span className="hidden md:inline lg:hidden">
-          Local kitchens, trusted vendors and scheduled delivery.
+          Local kitchens, approved menus and scheduled delivery.
         </span>
         <span className="hidden lg:inline">
-          Made for pizza lovers and the independent kitchens behind every slice.
+          Order from local kitchens and manage your delivery requests in one
+          place.
         </span>
       </p>
       <div className="mt-5 grid gap-5 md:hidden lg:grid lg:grid-cols-3">

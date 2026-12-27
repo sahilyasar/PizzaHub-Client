@@ -92,7 +92,7 @@ export default function OrderForm({ itemId }) {
         {busy ? "Submitting…" : "Submit order request"}
       </Button>
       <p className="text-xs text-[#75645c]">
-        Your order will be pending until the restaurant accepts it.
+        The restaurant must accept your request to confirm your order.
       </p>
     </form>
   )

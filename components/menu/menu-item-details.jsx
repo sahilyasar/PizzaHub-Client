@@ -19,7 +19,7 @@ export default function MenuItemDetails({ item, canOrder }) {
         </Link>
         <span aria-hidden="true">/</span>
         <Link href="/#featured" className="hover:underline">
-          Browse Menu
+          Browse menu
         </Link>
         <span aria-hidden="true">/</span>
         <span aria-current="page">{item.itemName}</span>
@@ -82,7 +82,7 @@ export default function MenuItemDetails({ item, canOrder }) {
           Customer reviews
         </h2>
         <p className="text-sm text-[#75645c]">
-          See what other PizzaHub customers are saying.
+          Customer feedback for this item.
         </p>
         <Card className="border border-[#eadacc] bg-white p-5 text-sm text-[#75645c] ring-0">
           No reviews yet.

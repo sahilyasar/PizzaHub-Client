@@ -74,7 +74,7 @@ export default function ProfileMenu({ user, inDashboard = false }) {
                   render={<Link href="/#featured" />}
                   className={`${menuItemClass} md:hidden`}
                 >
-                  Browse Menu
+                  Browse menu
                 </DropdownMenuItem>
               </>
             )}
@@ -88,7 +88,7 @@ export default function ProfileMenu({ user, inDashboard = false }) {
               render={<Link href={`/dashboard/${user.role}/profile`} />}
               className={`${menuItemClass} cursor-pointer focus:bg-[#fff8ee]! focus:text-[#261c18]!`}
             >
-              Profile Settings
+              Profile settings
             </DropdownMenuItem>
             <DropdownMenuItem
               onClick={() => signOut(router)}

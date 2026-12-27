@@ -35,7 +35,7 @@ export default function Navbar() {
             Home
           </Link>
           <Link href="/#featured" className="hover:underline">
-            Browse Menu
+            Browse menu
           </Link>
         </nav>
 
@@ -82,7 +82,7 @@ export default function Navbar() {
                 className="absolute top-full right-4 z-10 grid min-w-40 gap-3 rounded-lg border border-[#eadacc] bg-white p-4 text-sm"
               >
                 <Link href="/">Home</Link>
-                <Link href="/#featured">Browse Menu</Link>
+                <Link href="/#featured">Browse menu</Link>
                 <Link href="/sign-in">Sign in</Link>
                 <Link href="/sign-up">Sign up</Link>
               </nav>

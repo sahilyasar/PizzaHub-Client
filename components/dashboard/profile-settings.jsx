@@ -57,7 +57,7 @@ export default function ProfileSettings() {
   return (
     <>
       <DashboardTitle
-        title="Profile Settings"
+        title="Profile settings"
         description="Update your name and profile photo."
       />
       {!data || error ? (
