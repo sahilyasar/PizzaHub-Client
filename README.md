@@ -40,6 +40,11 @@ npm --prefix PizzaHub-Server ci
 
 For local client configuration, see [`.env.example`](.env.example).
 
+## Environment variable names
+
+- **Client:** `MONGODB_URI`, `BETTER_AUTH_URL`, `BETTER_AUTH_SECRET`, `PIZZAHUB_SERVER_URL`, `IMGBB_API_KEY`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `PIZZAHUB_CONTACT_EMAIL`, `PIZZAHUB_INSTAGRAM_URL`, `PIZZAHUB_FACEBOOK_URL`, `PIZZAHUB_X_URL`.
+- **Server:** `MONGODB_URI`, `BETTER_AUTH_URL`, `PORT`, `STRIPE_SECRET_KEY`, `STRIPE_PRICE_ID`, `STRIPE_WEBHOOK_SECRET`, `PREMIUM_ACCESS_DAYS`.
+
 ## Local running instructions
 
 1. In `PizzaHub-Server`, run `npm run dev` to start Express on port `8000`.
